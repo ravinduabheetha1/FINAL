@@ -1,0 +1,5 @@
+{"level":"info","message":{"body":{"password":"admin123","role":"admin","username":"admin"},"duration":"2ms","method":"POST","path":"/api/auth/login","query":{},"status":404},"timestamp":"2025-10-06T22:41:57.544Z"}
+{"level":"info","message":{"body":{"password":"admin123","role":"admin","username":"admin"},"duration":"1ms","method":"POST","path":"/api/auth/login","query":{},"status":404},"timestamp":"2025-10-06T22:42:39.994Z"}
+{"level":"info","message":{"body":{"password":"admin123","role":"admin","username":"admin"},"duration":"2ms","method":"POST","path":"/api/auth/login","query":{},"status":404},"timestamp":"2025-10-06T22:54:08.126Z"}
+{"level":"info","message":{"duration":"1ms","method":"GET","path":"/api/create-admin","query":{},"status":404},"timestamp":"2025-10-06T22:54:53.111Z"}
+{"level":"info","message":{"duration":"5ms","method":"GET","path":"/","query":{},"status":404},"timestamp":"2025-10-06T23:10:03.112Z"}

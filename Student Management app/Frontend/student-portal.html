@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EduManager - Student Portal</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+:root {
+--primary-color: #2563eb;
+--secondary-color: #1e40af;
+--background-color: #f1f5f9;
+--text-color: #1e293b;
+}
+body {
+background-color: var(--background-color);
+}
+
+/* Student Portal Styles */
+.student-portal {
+min-height: 100vh;
+}
+.header {
+background-color: white;
+padding: 20px 40px;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.logo-section {
+display: flex;
+align-items: center;
+gap: 10px;
+font-size: 24px;
+font-weight: bold;
+color: var(--primary-color);
+}
+.user-section {
+display: flex;
+align-items: center;
+gap: 15px;
+}
+.user-avatar {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+background-color: var(--primary-color);
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-size: 18px;
+}
+.logout-btn {
+background-color: #fee2e2;
+color: #dc2626;
+border: none;
+padding: 8px 16px;
+border-radius: 5px;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: background-color 0.3s;
+}
+.logout-btn:hover {
+background-color: #fecaca;
+}
+.main-content {
+max-width: 1200px;
+margin: 0 auto;
+padding: 40px 20px;
+}
+.welcome-section {
+background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+color: white;
+padding: 40px;
+border-radius: 10px;
+margin-bottom: 30px;
+}
+.welcome-section h1 {
+font-size: 32px;
+margin-bottom: 10px;
+}
+.welcome-section p {
+font-size: 18px;
+opacity: 0.9;
+}
+.content-grid {
+display: grid;
+grid-template-columns: 1fr 2fr;
+gap: 30px;
+}
+.profile-card {
+background: white;
+padding: 30px;
+border-radius: 10px;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+height: fit-content;
+}
+.profile-header {
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+margin-bottom: 30px;
+padding-bottom: 20px;
+border-bottom: 2px solid #e2e8f0;
+}
+.profile-avatar {
+width: 100px;
+height: 100px;
+border-radius: 50%;
+background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-size: 40px;
+margin-bottom: 15px;
+}
+.profile-name {
+font-size: 24px;
+font-weight: bold;
+color: var(--text-color);
+margin-bottom: 5px;
+}
+.profile-role {
+color: #64748b;
+font-size: 14px;
+}
+.profile-info {
+display: flex;
+flex-direction: column;
+gap: 20px;
+}
+.info-item {
+display: flex;
+flex-direction: column;
+gap: 5px;
+}
+.info-label {
+font-size: 12px;
+color: #64748b;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+}
+.info-value {
+font-size: 16px;
+color: var(--text-color);
+font-weight: 500;
+}
+.status-badge {
+padding: 5px 15px;
+border-radius: 15px;
+font-size: 12px;
+font-weight: 500;
+display: inline-block;
+}
+.status-active {
+background-color: #dcfce7;
+color: #166534;
+}
+.course-section {
+background: white;
+padding: 30px;
+border-radius: 10px;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.section-header {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 20px;
+padding-bottom: 15px;
+border-bottom: 2px solid #e2e8f0;
+}
+.section-header i {
+color: var(--primary-color);
+font-size: 24px;
+}
+.section-header h2 {
+color: var(--text-color);
+font-size: 24px;
+}
+.course-info {
+background-color: #f8fafc;
+padding: 20px;
+border-radius: 8px;
+margin-bottom: 30px;
+}
+.course-title {
+font-size: 20px;
+font-weight: bold;
+color: var(--text-color);
+margin-bottom: 10px;
+}
+.course-description {
+color: #64748b;
+line-height: 1.6;
+margin-bottom: 15px;
+}
+.course-meta {
+display: flex;
+gap: 20px;
+flex-wrap: wrap;
+}
+.meta-item {
+display: flex;
+align-items: center;
+gap: 8px;
+color: #64748b;
+font-size: 14px;
+}
+.meta-item i {
+color: var(--primary-color);
+}
+.materials-list {
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+.material-card {
+background: white;
+border: 1px solid #e2e8f0;
+border-radius: 8px;
+padding: 20px;
+transition: all 0.3s;
+cursor: pointer;
+}
+.material-card:hover {
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+border-color: var(--primary-color);
+}
+.material-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 10px;
+}
+.material-info {
+display: flex;
+align-items: center;
+gap: 15px;
+flex: 1;
+}
+.material-icon {
+width: 50px;
+height: 50px;
+border-radius: 8px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 24px;
+color: white;
+}
+.icon-pdf {
+background-color: #ef4444;
+}
+.icon-video {
+background-color: #8b5cf6;
+}
+.icon-link {
+background-color: #06b6d4;
+}
+.icon-document {
+background-color: #f59e0b;
+}
+.material-details {
+flex: 1;
+}
+.material-title {
+font-size: 18px;
+font-weight: 600;
+color: var(--text-color);
+margin-bottom: 5px;
+}
+.material-description {
+font-size: 14px;
+color: #64748b;
+}
+.material-type {
+padding: 4px 12px;
+border-radius: 12px;
+font-size: 12px;
+font-weight: 500;
+text-transform: uppercase;
+}
+.type-pdf {
+background-color: #fee2e2;
+color: #dc2626;
+}
+.type-video {
+background-color: #ede9fe;
+color: #7c3aed;
+}
+.type-link {
+background-color: #cffafe;
+color: #0891b2;
+}
+.type-document {
+background-color: #fef3c7;
+color: #d97706;
+}
+.download-btn {
+background-color: var(--primary-color);
+color: white;
+border: none;
+padding: 8px 16px;
+border-radius: 5px;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 8px;
+transition: background-color 0.3s;
+}
+.download-btn:hover {
+background-color: var(--secondary-color);
+}
+.empty-state {
+text-align: center;
+padding: 60px 20px;
+color: #64748b;
+}
+.empty-state i {
+font-size: 64px;
+margin-bottom: 20px;
+color: #cbd5e1;
+}
+.empty-state h3 {
+margin-bottom: 10px;
+color: #1e293b;
+font-size: 20px;
+}
+.notification {
+position: fixed;
+top: 20px;
+right: 20px;
+padding: 15px 25px;
+color: white;
+border-radius: 5px;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+z-index: 1000;
+opacity: 1;
+transition: opacity 0.5s ease;
+}
+.notification.success {
+background-color: #4caf50;
+}
+.notification.error {
+background-color: #f44336;
+}
+.notification.info {
+background-color: #2196f3;
+}
+.loading-spinner {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(255, 255, 255, 0.8);
+z-index: 1000;
+justify-content: center;
+align-items: center;
+}
+.loading-spinner.active {
+display: flex;
+}
+.spinner {
+width: 50px;
+height: 50px;
+border: 5px solid #f3f3f3;
+border-top: 5px solid var(--primary-color);
+border-radius: 50%;
+animation: spin 1s linear infinite;
+}
+@keyframes spin {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+.content-grid {
+grid-template-columns: 1fr;
+}
+.header {
+padding: 15px 20px;
+}
+.welcome-section {
+padding: 30px 20px;
+}
+.welcome-section h1 {
+font-size: 24px;
+}
+}
+</style>
+</head>
+<body>
+<!-- Student Portal -->
+<div class="student-portal" id="studentPortal">
+<div class="header">
+<div class="logo-section">
+<i class="fas fa-graduation-cap"></i>
+EduManager
+</div>
+<div class="user-section">
+<div class="user-avatar">
+<i class="fas fa-user"></i>
+</div>
+<span id="headerUserName">Student</span>
+<button class="logout-btn" onclick="logout()">
+<i class="fas fa-sign-out-alt"></i>
+Logout
+</button>
+</div>
+</div>
+
+<div class="main-content">
+<div class="welcome-section">
+<h1 id="welcomeName">Welcome back!</h1>
+<p id="welcomeMessage">Here's your learning dashboard</p>
+</div>
+
+<div class="content-grid">
+<!-- Profile Card -->
+<div class="profile-card">
+<div class="profile-header">
+<div class="profile-avatar">
+<i class="fas fa-user-graduate"></i>
+</div>
+<div class="profile-name" id="profileName">Student Name</div>
+<div class="profile-role">Student</div>
+</div>
+<div class="profile-info">
+<div class="info-item">
+<span class="info-label">Email</span>
+<span class="info-value" id="profileEmail">-</span>
+</div>
+<div class="info-item">
+<span class="info-label">Username</span>
+<span class="info-value" id="profileUsername">-</span>
+</div>
+<div class="info-item">
+<span class="info-label">Enrollment Date</span>
+<span class="info-value" id="profileEnrollDate">-</span>
+</div>
+<div class="info-item">
+<span class="info-label">Status</span>
+<span class="status-badge status-active" id="profileStatus">Active</span>
+</div>
+</div>
+</div>
+
+<!-- Course and Materials Section -->
+<div class="course-section">
+<div class="section-header">
+<i class="fas fa-book"></i>
+<h2>My Course</h2>
+</div>
+<div class="course-info" id="courseInfo">
+<div class="course-title" id="courseTitle">Loading...</div>
+<div class="course-description" id="courseDescription">-</div>
+<div class="course-meta">
+<div class="meta-item">
+<i class="fas fa-clock"></i>
+<span id="courseDuration">- months</span>
+</div>
+<div class="meta-item">
+<i class="fas fa-calendar"></i>
+<span>Enrolled: <span id="courseEnrollDate">-</span></span>
+</div>
+</div>
+</div>
+
+<div class="section-header" style="margin-top: 30px;">
+<i class="fas fa-file-alt"></i>
+<h2>Course Materials</h2>
+</div>
+<div class="materials-list" id="materialsList">
+<!-- Materials will be loaded here -->
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="loading-spinner">
+<div class="spinner"></div>
+</div>
+
+<script>
+  const API_BASE_URL = "http://localhost:3000";
+  let currentUser = null;
+  let studentData = null;
+  let courseData = null;
+  let materials = [];
+  
+  document.addEventListener("DOMContentLoaded", () => {
+    checkAuth();
+  });
+  
+  function checkAuth() {
+    const token = sessionStorage.getItem("authToken");
+    const user = sessionStorage.getItem("currentUser");
+    const role = sessionStorage.getItem("userRole");
+    
+    if (token && user && role === "student") {
+      currentUser = JSON.parse(user);
+      showPortal();
+    } else {
+      // Redirect to main login if not authenticated
+      window.location.href = "/";
+    }
+  }
+  
+  async function showPortal() {
+    document.getElementById("studentPortal").style.display = "block";
+    document.getElementById("headerUserName").textContent = currentUser.name;
+    await loadStudentData();
+  }
+  
+  async function loadStudentData() {
+    showLoading();
+    try {
+      // Load student's data from API
+      const response = await fetch(`${API_BASE_URL}/api/student/my-data`, {
+        headers: { 
+          "Authorization": `Bearer ${sessionStorage.getItem("authToken")}` 
+        },
+      });
+  
+      if (!response.ok) {
+        throw new Error("Failed to load student data");
+      }
+  
+      const data = await response.json();
+      studentData = data.student;
+      materials = data.materials;
+  
+      // Update profile section
+      document.getElementById("welcomeName").textContent = `Welcome back, ${studentData.name.split(' ')[0]}!`;
+      document.getElementById("profileName").textContent = studentData.name;
+      document.getElementById("profileEmail").textContent = studentData.email;
+      document.getElementById("profileUsername").textContent = studentData.username;
+      document.getElementById("profileEnrollDate").textContent = formatDate(studentData.enrollmentDate);
+      document.getElementById("profileStatus").textContent = capitalizeFirstLetter(studentData.status);
+  
+      // Update course section
+      if (studentData.course) {
+        document.getElementById("courseTitle").textContent = studentData.course.name;
+        document.getElementById("courseDescription").textContent = studentData.course.description;
+        document.getElementById("courseDuration").textContent = `${studentData.course.duration} months`;
+        document.getElementById("courseEnrollDate").textContent = formatDate(studentData.enrollmentDate);
+      }
+  
+      renderMaterials();
+  
+    } catch (error) {
+      console.error("Error loading student data:", error);
+      showNotification("Error loading your data. Please try logging in again.", "error");
+      setTimeout(() => logout(), 2000);
+    } finally {
+      hideLoading();
+    }
+  }
+  
+  function renderMaterials() {
+  const container = document.getElementById("materialsList");
+
+  if (!materials || materials.length === 0) {
+    container.innerHTML = `
+    <div class="empty-state">
+      <i class="fas fa-folder-open"></i>
+      <h3>No Materials Available</h3>
+      <p>Your course materials will appear here once they are uploaded by your instructor.</p>
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  materials.forEach(material => {
+    const materialCard = document.createElement("div");
+    materialCard.className = "material-card";
+
+    const iconClass = {
+      pdf: 'fa-file-pdf',
+      video: 'fa-video',
+      link: 'fa-link',
+      document: 'fa-file-word',
+      presentation: 'fa-file-powerpoint',
+      image: 'fa-file-image',
+      zip: 'fa-file-archive'
+    }[material.type] || 'fa-file';
+
+    const fileInfo = material.fileSize ? 
+      `<div class="file-size">${formatFileSize(material.fileSize)}</div>` : 
+      '<div class="file-size">External Link</div>';
+
+    materialCard.innerHTML = `
+    <div class="material-header">
+      <div class="material-info">
+        <div class="material-icon icon-${material.type}">
+          <i class="fas ${iconClass}"></i>
+        </div>
+        <div class="material-details">
+          <div class="material-title">${escapeHtml(material.title)}</div>
+          <div class="material-description">${escapeHtml(material.description || 'No description available')}</div>
+          ${fileInfo}
+        </div>
+      </div>
+      <span class="material-type type-${material.type}">${material.type.toUpperCase()}</span>
+    </div>
+    <button class="download-btn" onclick="openMaterial('${material.fileLink}', '${material.fileName || material.title}')">
+      <i class="fas fa-external-link-alt"></i>
+      ${material.fileLink.startsWith('/uploads/') ? 'Download' : 'Open'}
+    </button>
+    `;
+
+    container.appendChild(materialCard);
+  });
+}
+
+function openMaterial(link, fileName) {
+  if (link.startsWith('/uploads/')) {
+    // For uploaded files, trigger download
+    const downloadUrl = `${API_BASE_URL}${link}`;
+    const a = document.createElement('a');
+    a.href = downloadUrl;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  } else if (link.startsWith('http')) {
+    // For external links, open in new tab
+    window.open(link, '_blank');
+  } else {
+    showNotification("Material link is not available", "error");
+  }
+}
+  
+  function logout() {
+    sessionStorage.removeItem("authToken");
+    sessionStorage.removeItem("currentUser");
+    sessionStorage.removeItem("userRole");
+    currentUser = null;
+    window.location.href = "/";
+  }
+  
+  function formatDate(dateString) {
+    return new Date(dateString).toLocaleDateString(undefined, { 
+      year: "numeric", 
+      month: "long", 
+      day: "numeric" 
+    });
+  }
+  
+  function capitalizeFirstLetter(string) {
+    return string ? string.charAt(0).toUpperCase() + string.slice(1) : "";
+  }
+  
+  function escapeHtml(unsafe) {
+    if (!unsafe) return "";
+    return String(unsafe)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+  
+  function showLoading() {
+    document.querySelector(".loading-spinner").classList.add("active");
+  }
+  
+  function hideLoading() {
+    document.querySelector(".loading-spinner").classList.remove("active");
+  }
+  
+  function showNotification(message, type = "info") {
+    const existing = document.querySelectorAll(".notification");
+    existing.forEach((n) => n.remove());
+    const notification = document.createElement("div");
+    notification.className = `notification ${type}`;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    setTimeout(() => {
+      notification.style.opacity = "0";
+      setTimeout(() => notification.remove(), 500);
+    }, 3000);
+  }
+  </script>
+</body>
+</html>
